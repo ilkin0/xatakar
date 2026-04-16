@@ -1,6 +1,46 @@
 [versions]
 java = "25"
 
+kafka = "4.2.0"
+confluent = "8.2.0"
+
+flink = "2.0.0"
+
+# Spring Boot
+springBoot = "4.0.5"
+springDependencyManagement = "1.1.7"
+
+# Core libraries
+jackson = "3.1.2"
+slf4j = "2.0.17"
+avro = "1.12.1"
+
+# Testing
+junit = "6.0.3"
+assertj = "3.27.7"
+testcontainers = "2.0.4"
+
+# Gradle plugins
+shadow = "9.4.1"
+
 [libraries]
+# --- Core / shared ---
+jackson-databind = { module = "tools.jackson.core:jackson-databind", version.ref = "jackson" }
+slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
+
+# --- Kafka ---
+kafka-clients = { module = "org.apache.kafka:kafka-clients", version.ref = "kafka" }
+
+# --- Testing ---
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+assertj-core = { module = "org.assertj:assertj-core", version.ref = "assertj" }
+testcontainers-bom = { module = "org.testcontainers:testcontainers-bom", version.ref = "testcontainers" }
+testcontainers-junit = { module = "org.testcontainers:junit-jupiter" }
+testcontainers-kafka = { module = "org.testcontainers:kafka" }
 
 [plugins]
+spring-boot = { id = "org.springframework.boot", version.ref = "springBoot" }
+spring-dependency-management = { id = "io.spring.dependency-management", version.ref = "springDependencyManagement" }
+shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }

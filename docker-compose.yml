@@ -1,0 +1,202 @@
+services:
+    xatakar-broker-1:
+        image: confluentinc/cp-kafka:8.2.0
+        hostname: xatakar-broker-1
+        container_name: xatakar-broker-1
+        restart: unless-stopped
+        networks: [xatakar]
+        ports:
+            - "9092:9092"
+        volumes:
+            - xatakar-broker-1-data:/var/lib/kafka/data
+        environment:
+            KAFKA_NODE_ID: 1
+            KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: 'CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT'
+            KAFKA_ADVERTISED_LISTENERS: 'PLAINTEXT://xatakar-broker-1:19092,PLAINTEXT_HOST://localhost:9092'
+            KAFKA_LISTENERS: 'PLAINTEXT://0.0.0.0:19092,CONTROLLER://0.0.0.0:29092,PLAINTEXT_HOST://0.0.0.0:9092'
+            KAFKA_CONTROLLER_QUORUM_VOTERS: '1@xatakar-broker-1:29092,2@xatakar-broker-2:29092,3@xatakar-broker-3:29092'
+            KAFKA_PROCESS_ROLES: 'broker,controller'
+            KAFKA_CONTROLLER_LISTENER_NAMES: 'CONTROLLER'
+            KAFKA_INTER_BROKER_LISTENER_NAME: 'PLAINTEXT'
+            CLUSTER_ID: 'MkU3OEVBNTcwNTJENDM2Qk'
+            KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
+            KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+            KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 2
+            KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 3
+            KAFKA_MIN_INSYNC_REPLICAS: 2
+            KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+            # Kafka 4.2 / CP 8.2 optimized KRaft & Share Group configs
+            KAFKA_METADATA_LOG_REPLICATION_FACTOR: 3
+            KAFKA_METADATA_LOG_MIN_ISR: 2
+            KAFKA_SHARE_COORDINATOR_STATE_TOPIC_REPLICATION_FACTOR: 3
+            KAFKA_SHARE_COORDINATOR_STATE_TOPIC_MIN_ISR: 2
+        healthcheck:
+            test: ["CMD", "kafka-broker-api-versions", "--bootstrap-server", "localhost:9092"]
+            interval: 10s
+            timeout: 5s
+            retries: 10
+            start_period: 30s
+
+    xatakar-broker-2:
+        image: confluentinc/cp-kafka:8.2.0
+        hostname: xatakar-broker-2
+        container_name: xatakar-broker-2
+        restart: unless-stopped
+        networks: [xatakar]
+        ports:
+            - "9093:9093"
+        volumes:
+            - xatakar-broker-2-data:/var/lib/kafka/data
+        environment:
+            KAFKA_NODE_ID: 2
+            KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: 'CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT'
+            KAFKA_ADVERTISED_LISTENERS: 'PLAINTEXT://xatakar-broker-2:19093,PLAINTEXT_HOST://localhost:9093'
+            KAFKA_LISTENERS: 'PLAINTEXT://0.0.0.0:19093,CONTROLLER://0.0.0.0:29092,PLAINTEXT_HOST://0.0.0.0:9093'
+            KAFKA_CONTROLLER_QUORUM_VOTERS: '1@xatakar-broker-1:29092,2@xatakar-broker-2:29092,3@xatakar-broker-3:29092'
+            KAFKA_PROCESS_ROLES: 'broker,controller'
+            KAFKA_CONTROLLER_LISTENER_NAMES: 'CONTROLLER'
+            KAFKA_INTER_BROKER_LISTENER_NAME: 'PLAINTEXT'
+            CLUSTER_ID: 'MkU3OEVBNTcwNTJENDM2Qk'
+            KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
+            KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+            KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 2
+            KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 3
+            KAFKA_MIN_INSYNC_REPLICAS: 2
+            KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+            KAFKA_METADATA_LOG_REPLICATION_FACTOR: 3
+            KAFKA_METADATA_LOG_MIN_ISR: 2
+            KAFKA_SHARE_COORDINATOR_STATE_TOPIC_REPLICATION_FACTOR: 3
+            KAFKA_SHARE_COORDINATOR_STATE_TOPIC_MIN_ISR: 2
+        healthcheck:
+            test: ["CMD", "kafka-broker-api-versions", "--bootstrap-server", "localhost:9093"]
+            interval: 10s
+            timeout: 5s
+            retries: 10
+            start_period: 30s
+
+    xatakar-broker-3:
+        image: confluentinc/cp-kafka:8.2.0
+        hostname: xatakar-broker-3
+        container_name: xatakar-broker-3
+        restart: unless-stopped
+        networks: [xatakar]
+        ports:
+            - "9094:9094"
+        volumes:
+            - xatakar-broker-3-data:/var/lib/kafka/data
+        environment:
+            KAFKA_NODE_ID: 3
+            KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: 'CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT'
+            KAFKA_ADVERTISED_LISTENERS: 'PLAINTEXT://xatakar-broker-3:19094,PLAINTEXT_HOST://localhost:9094'
+            KAFKA_LISTENERS: 'PLAINTEXT://0.0.0.0:19094,CONTROLLER://0.0.0.0:29092,PLAINTEXT_HOST://0.0.0.0:9094'
+            KAFKA_CONTROLLER_QUORUM_VOTERS: '1@xatakar-broker-1:29092,2@xatakar-broker-2:29092,3@xatakar-broker-3:29092'
+            KAFKA_PROCESS_ROLES: 'broker,controller'
+            KAFKA_CONTROLLER_LISTENER_NAMES: 'CONTROLLER'
+            KAFKA_INTER_BROKER_LISTENER_NAME: 'PLAINTEXT'
+            CLUSTER_ID: 'MkU3OEVBNTcwNTJENDM2Qk'
+            KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
+            KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+            KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 2
+            KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 3
+            KAFKA_MIN_INSYNC_REPLICAS: 2
+            KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+            KAFKA_METADATA_LOG_REPLICATION_FACTOR: 3
+            KAFKA_METADATA_LOG_MIN_ISR: 2
+            KAFKA_SHARE_COORDINATOR_STATE_TOPIC_REPLICATION_FACTOR: 3
+            KAFKA_SHARE_COORDINATOR_STATE_TOPIC_MIN_ISR: 2
+        healthcheck:
+            test: ["CMD", "kafka-broker-api-versions", "--bootstrap-server", "localhost:9094"]
+            interval: 10s
+            timeout: 5s
+            retries: 10
+            start_period: 30s
+
+    schema-registry:
+        image: confluentinc/cp-schema-registry:8.2.0
+        hostname: schema-registry
+        container_name: schema-registry
+        restart: unless-stopped
+        networks: [xatakar]
+        ports:
+            - "8081:8081"
+        depends_on:
+            xatakar-broker-1: {condition: service_healthy}
+            xatakar-broker-2: {condition: service_healthy}
+            xatakar-broker-3: {condition: service_healthy}
+        environment:
+            SCHEMA_REGISTRY_HOST_NAME: schema-registry
+            SCHEMA_REGISTRY_KAFKASTORE_BOOTSTRAP_SERVERS: 'xatakar-broker-1:19092,xatakar-broker-2:19093,xatakar-broker-3:19094'
+            SCHEMA_REGISTRY_LISTENERS: http://0.0.0.0:8081
+        healthcheck:
+            test: ["CMD-SHELL", "curl -fs http://localhost:8081/subjects || exit 1"]
+            interval: 10s
+            timeout: 5s
+            retries: 10
+            start_period: 20s
+
+    init-kafka:
+        image: confluentinc/cp-kafka:8.2.0
+        container_name: init-kafka
+        networks: [xatakar]
+        depends_on:
+            xatakar-broker-1: {condition: service_healthy}
+            xatakar-broker-2: {condition: service_healthy}
+            xatakar-broker-3: {condition: service_healthy}
+        command:
+            - /bin/sh
+            - -c
+            - |
+                set -e
+                BOOTSTRAP='xatakar-broker-1:19092'
+
+                echo '--- Creating topic: transactions (12 partitions, RF=3, min.ISR=2) ---'
+                kafka-topics --bootstrap-server $$BOOTSTRAP \
+                    --create --if-not-exists \
+                    --topic transactions \
+                    --partitions 12 \
+                    --replication-factor 3 \
+                    --config min.insync.replicas=2
+
+                echo '--- Creating topic: fraud-alerts (6 partitions, RF=3, min.ISR=2) ---'
+                kafka-topics --bootstrap-server $$BOOTSTRAP \
+                    --create --if-not-exists \
+                    --topic fraud-alerts \
+                    --partitions 6 \
+                    --replication-factor 3 \
+                    --config min.insync.replicas=2
+
+                echo '--- All topics ---'
+                kafka-topics --bootstrap-server $$BOOTSTRAP --list
+
+                echo '--- Describe: transactions ---'
+                kafka-topics --bootstrap-server $$BOOTSTRAP --describe --topic transactions
+
+                echo '--- Describe: fraud-alerts ---'
+                kafka-topics --bootstrap-server $$BOOTSTRAP --describe --topic fraud-alerts
+
+    kafka-ui:
+        image: provectuslabs/kafka-ui:latest
+        container_name: kafka-ui
+        restart: unless-stopped
+        networks: [xatakar]
+        ports:
+            - "8080:8080"
+        depends_on:
+            xatakar-broker-1: {condition: service_healthy}
+            xatakar-broker-2: {condition: service_healthy}
+            xatakar-broker-3: {condition: service_healthy}
+            schema-registry: {condition: service_healthy}
+        environment:
+            KAFKA_CLUSTERS_0_NAME: local
+            KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: xatakar-broker-1:19092,xatakar-broker-2:19093,xatakar-broker-3:19094
+            KAFKA_CLUSTERS_0_SCHEMAREGISTRY: http://schema-registry:8081
+            DYNAMIC_CONFIG_ENABLED: 'true'
+
+volumes:
+    xatakar-broker-1-data:
+    xatakar-broker-2-data:
+    xatakar-broker-3-data:
+
+networks:
+    xatakar:
+        driver: bridge

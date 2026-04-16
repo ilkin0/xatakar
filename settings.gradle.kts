@@ -1,6 +1,8 @@
 rootProject.name = "xatakar"
 
-include("services")
-include("flink-jobs")
-include("common")
-include("schemas")
+include(
+    "common",
+    "schemas",
+    "services:transaction-ingestion",
+    "flink-jobs:fraud-detection",
+)

@@ -1,5 +1,7 @@
 # Xatakar
 
+#### Real-Time Fraud Detection Platform — Kafka · Flink · Java 25 · Spring Boot 4
+
 Multi-module Gradle project for services, Flink jobs, common libraries, and schemas.
 
 ## Project Structure
