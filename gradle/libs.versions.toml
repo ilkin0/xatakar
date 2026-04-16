@@ -1,0 +1,6 @@
+[versions]
+java = "25"
+
+[libraries]
+
+[plugins]
